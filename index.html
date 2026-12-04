@@ -563,6 +563,74 @@ footer{padding:3rem 0;text-align:center;color:var(--suave);font-size:.85rem;bord
   .app-pie .ant span{display:none}
   .app-pie .sig{max-width:78%}
 }
+/* ---------- Película de entrada ---------- */
+.puerta{overflow:hidden}
+.cine-datos{position:absolute;inset:0;overflow:hidden;font:clamp(.6rem,1.6vw,.8rem)/1.9 var(--f-m);color:#22ff88;opacity:0;transition:opacity 1.2s;white-space:pre;text-align:left;padding-left:5vw;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);pointer-events:none}
+.puerta.cine .cine-datos{opacity:.3}
+.cine-datos .pista{animation:subirDatos 40s linear infinite}
+@keyframes subirDatos{to{transform:translateY(-50%)}}
+.cine-datos span{display:block}
+.cine-datos span.cif{color:#ff4d6d}
+.cine-datos span.ok{color:#00e5ff}
+.cine-datos span.hal{color:#ff4d6d;font-weight:700;background:rgba(255,77,109,.15)}
+.cine-cap{position:absolute;inset:0;z-index:2;display:grid;place-content:center;padding:0 1.5rem;opacity:0;transition:opacity .6s;pointer-events:none}
+.puerta.cine .cine-cap{opacity:1}
+.cine-cap small{display:block;margin-bottom:1rem;font:700 .8rem var(--f-m);letter-spacing:.3em;color:#00e5ff}
+.cine-cap small.alerta{color:#ff4d6d;animation:parpadeo .8s steps(1) infinite}
+.cine-cap h2{max-width:900px;font:700 clamp(1.8rem,5.5vw,4rem)/1.08 var(--f-t);color:#fff;letter-spacing:-.02em}
+.cine-cap h2.rojo{color:#ff4d6d;text-shadow:0 0 30px rgba(255,77,109,.6)}
+.cine-cap .ct{display:inline-block;width:.08em;height:.9em;margin-left:.1em;background:currentColor;vertical-align:-.1em;animation:parpadeo .8s steps(1) infinite}
+.cine-hud{position:absolute;left:5vw;top:calc(9vh + 1.6rem);z-index:2;margin:0;font:clamp(.7rem,1.8vw,.95rem)/1.8 var(--f-m);color:#22ff88;text-align:left;text-shadow:0 0 10px rgba(34,255,136,.5);transition:opacity .5s}
+.cine-hud .ok{color:#00e5ff}.cine-hud .h{color:#ff4d6d}
+.cine-laser{position:absolute;left:0;right:0;top:-2%;height:3px;z-index:1;opacity:0;background:linear-gradient(90deg,transparent,#00e5ff,transparent);box-shadow:0 0 30px 8px rgba(0,229,255,.5)}
+.cine-laser.barrer{opacity:1;animation:barrer 2.4s ease-in-out 2}
+@keyframes barrer{50%{top:100%}100%{top:-2%}}
+.cine-flash{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none}
+.cine-flash.blanco{background:#fff;animation:flash .9s ease-out}
+.cine-flash.rojo{background:#ff4d6d;animation:flash 1s ease-out}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+.puerta.temblor{animation:temblor .08s 6}
+@keyframes temblor{25%{transform:translate(4px,-3px)}50%{transform:translate(-4px,2px)}75%{transform:translate(2px,4px)}}
+.puerta.alerta::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle,transparent 35%,rgba(255,30,60,.4));animation:pulsoRojo 1s ease-in-out infinite;pointer-events:none}
+@keyframes pulsoRojo{50%{opacity:.3}}
+.cine-franja{position:absolute;left:0;right:0;height:0;z-index:4;background:#000;transition:height .8s}
+.cine-franja.sup{top:0}.cine-franja.inf{bottom:0}
+.puerta.cine .cine-franja{height:9vh}
+.cine-titulo{position:absolute;inset:0;z-index:2;display:grid;place-content:center;text-align:center;padding:0 1rem;opacity:0;transition:opacity .5s;pointer-events:none}
+.cine-titulo.ver{opacity:1}
+.cine-titulo h1{margin:.8rem 0;font:700 clamp(3rem,12vw,9rem)/.9 var(--f-t);letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.cine-titulo p{min-height:1.6em;font:clamp(.9rem,2.4vw,1.3rem) var(--f-m);color:#cfe}
+.cine-saltar{position:absolute;right:1.2rem;bottom:calc(9vh + 1rem);z-index:5;display:none;padding:.6rem 1rem;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(0,0,0,.4);color:#fff;font:700 .72rem var(--f-m);letter-spacing:.15em;cursor:pointer}
+.puerta.cine .cine-saltar{display:block}
+.puerta.cine .puerta-contenido{display:none}
+.puerta-nota{margin-top:1rem;color:#8a94a3;font:.78rem var(--f-m)}
+.puerta-mudo{display:block;margin:.7rem auto 0;border:0;background:none;color:#8a94a3;font:.78rem var(--f-m);text-decoration:underline;cursor:pointer;opacity:0;transition:opacity .6s}
+.puerta-mudo.listo{opacity:1}
+/* ---------- Tarjetas que se deslizan de lado (celular) ---------- */
+.carr-ind{display:none}
+@media (max-width:760px){
+  .carrusel{display:flex!important;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.3rem .1rem .6rem;scrollbar-width:none;columns:auto}
+  .carrusel::-webkit-scrollbar{display:none}
+  .carrusel>*{flex:0 0 84%;min-width:0;scroll-snap-align:start;margin:0!important}
+  .carrusel.empujon>*{animation:empujon 1.3s ease-in-out}
+  @keyframes empujon{35%{transform:translateX(-46px)}70%{transform:translateX(6px)}}
+  .carr-ind{display:flex;align-items:center;justify-content:center;gap:.6rem;margin-top:.4rem;font:.74rem var(--f-m);color:var(--suave)}
+  .carr-ind.usado .carr-mano,.carr-ind.usado .carr-txt{display:none}
+  .carr-mano{display:inline-block;font-size:1.25rem;animation:manoPasar 1.5s ease-in-out infinite}
+  .carr-puntos{display:flex;gap:5px}
+  .carr-puntos i{width:7px;height:7px;border-radius:50%;background:var(--borde);transition:.3s}
+  .carr-puntos i.on{width:20px;border-radius:9px;background:var(--c,var(--cian))}
+}
+@keyframes manoPasar{0%,100%{transform:translateX(12px)}55%{transform:translateX(-14px) rotate(-14deg)}}
+/* ---------- Gesto para pasar de página ---------- */
+.aviso-pasar{position:fixed;left:50%;bottom:1.4rem;z-index:70;display:flex;align-items:center;gap:.7rem;width:max-content;max-width:min(92vw,540px);padding:.75rem 1.1rem;border:1px solid var(--cian);border-radius:16px;background:var(--fondo-2);color:var(--texto);font-size:.86rem;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);opacity:0;transform:translate(-50%,30px);transition:.4s;pointer-events:none}
+.aviso-pasar.ver{opacity:1;transform:translate(-50%,0)}
+.mano-pasar{display:inline-block;flex:none;font-size:1.5rem;animation:manoPasar 1.4s ease-in-out infinite}
+.app-pie .sig.pulso{animation:pulsoSig 1.6s infinite}
+@keyframes pulsoSig{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent)}70%,100%{box-shadow:0 0 0 16px transparent}}
+.pie-gesto{display:none;margin-top:.8rem;text-align:center;font:.74rem var(--f-m);color:var(--suave)}
+@media (pointer:coarse){.pie-gesto{display:block}}
+@media (max-width:760px){.aviso-pasar{bottom:86px}}
 @media print{
   body *{visibility:hidden!important}
   #informe-final,#informe-final *{visibility:visible!important}
@@ -574,12 +642,22 @@ footer{padding:3rem 0;text-align:center;color:var(--suave);font-size:.85rem;bord
 
 <!-- PUERTA -->
 <div class="puerta" id="puerta">
+  <div class="cine-datos" id="cine-datos" aria-hidden="true"></div>
+  <div class="cine-laser" id="cine-laser"></div>
+  <div class="cine-cap" id="cine-cap"><div><small id="cine-etq"></small><h2 id="cine-txt"></h2></div></div>
+  <pre class="cine-hud" id="cine-hud"></pre>
+  <div class="cine-titulo" id="cine-titulo"><small style="letter-spacing:.35em;color:#00e5ff;font:.75rem var(--f-m)">UNIVERSIDAD DE CARTAGENA · INGENIERÍA DE SOFTWARE</small><h1 id="cine-nombre">AUDITORÍA TI</h1><p id="cine-lema"></p></div>
+  <div class="cine-flash" id="cine-flash"></div>
+  <div class="cine-franja sup"></div><div class="cine-franja inf"></div>
   <div class="puerta-contenido">
     <div class="boot" id="boot"></div>
     <small>UNIVERSIDAD DE CARTAGENA · INGENIERÍA DE SOFTWARE</small>
     <h1>Auditoría en <span class="grad">Tecnología Informática</span></h1>
     <button class="btn-entrar" id="entrar">▶ INICIAR AUDITORÍA</button>
+    <p class="puerta-nota">🎧 Con sonido · súbele el volumen</p>
+    <button class="puerta-mudo" id="entrar-mudo">Entrar sin la intro ›</button>
   </div>
+  <button class="cine-saltar" id="cine-saltar">SALTAR INTRO ›</button>
 </div>
 
 <div class="progreso" id="progreso"></div>
@@ -1414,22 +1492,126 @@ function azar(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 const guardar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const leer=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 
-/* ---------- Puerta ---------- */
+/* ---------- Sonido de película: sintetizado con Web Audio, sin archivos (el mismo motor del portafolio) ---------- */
+const son=(()=>{
+  let ctx=null,sal=null,eco=null,fondo=null,pulso=null,ruidoBase=null;
+  const conectar=(nodo,envio=.25)=>{nodo.connect(sal);if(envio){const e=ctx.createGain();e.gain.value=envio;nodo.connect(e).connect(eco)}};
+  const tono=(tipo,f1,f2,dur,vol,cuando=0,envio=.25,ataque=.008)=>{const t=ctx.currentTime+cuando,o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=tipo;o.frequency.setValueAtTime(f1,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+ataque);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);conectar(g,envio);o.start(t);o.stop(t+dur+.05)};
+  const bufferDeRuido=()=>{if(ruidoBase)return ruidoBase;const n=ctx.sampleRate*4|0,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return(ruidoBase=b)};
+  const ruido=(dur,f1,f2,vol,tipo='bandpass',envio=.3)=>{const t=ctx.currentTime,s=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),g=ctx.createGain();
+    s.buffer=bufferDeRuido();fl.type=tipo;fl.Q.value=1.2;fl.frequency.setValueAtTime(f1,t);fl.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+dur*.75);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    s.connect(fl).connect(g);conectar(g,envio);s.start(t,Math.random()*Math.max(0,4-dur),dur)};
+  const sala=seg=>{const n=ctx.sampleRate*seg|0,b=ctx.createBuffer(2,n,ctx.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}return b};
+  // "BRAAM": el cuerno grave de los tráilers
+  const braam=(f=55,dur=3.2,vol=.2)=>{const t=ctx.currentTime,fl=ctx.createBiquadFilter(),g=ctx.createGain();
+    fl.type='lowpass';fl.Q.value=6;fl.frequency.setValueAtTime(90,t);fl.frequency.exponentialRampToValueAtTime(1300,t+.35);fl.frequency.exponentialRampToValueAtTime(180,t+dur);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.06);g.gain.setValueAtTime(vol,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    fl.connect(g);conectar(g,.45);
+    [[f,-9,'sawtooth'],[f,9,'sawtooth'],[f*2,-4,'sawtooth'],[f*2,5,'sawtooth'],[f/2,0,'sine']].forEach(([fr,c,ti])=>{const o=ctx.createOscillator();o.type=ti;o.frequency.value=fr;if(o.detune)o.detune.value=c;o.connect(fl);o.start(t);o.stop(t+dur+.1)})};
+  const api={
+    iniciar(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
+      try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+      try{ctx=new C({latencyHint:'interactive'})}catch(e){try{ctx=new C()}catch(e2){ctx=null;return false}}
+      try{const b=ctx.createBuffer(1,1,22050),s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0)}catch(e){}
+      if(ctx.state!=='running'&&ctx.resume)ctx.resume().catch(()=>{});
+      const modesto=matchMedia('(pointer:coarse)').matches;
+      const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;comp.connect(ctx.destination);
+      sal=ctx.createGain();sal.gain.value=.85;sal.connect(comp);
+      const conv=ctx.createConvolver(),ecoSal=ctx.createGain();conv.buffer=sala(modesto?2.2:3.4);ecoSal.gain.value=.6;eco=conv;conv.connect(ecoSal).connect(comp);
+      // fondo: un zumbido grave que respira, como el ventilador de un cuarto de servidores
+      const t=ctx.currentTime,fl=ctx.createBiquadFilter(),g=ctx.createGain();fl.type='lowpass';fl.frequency.value=150;fl.Q.value=4;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+3);
+      const oscs=[[55,-7,'sawtooth'],[55,7,'sawtooth'],[27.5,0,'sine']].map(([f,c,ti])=>{const o=ctx.createOscillator();o.type=ti;o.frequency.value=f;if(o.detune)o.detune.value=c;o.connect(fl);o.start();return o});
+      const lfo=ctx.createOscillator(),prof=ctx.createGain();lfo.frequency.value=.09;prof.gain.value=60;lfo.connect(prof).connect(fl.frequency);lfo.start();
+      fl.connect(g);conectar(g,.35);fondo={oscs,fl};
+      document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend().catch(()=>{});else ctx.resume().catch(()=>{})});
+      return true},
+    tecla:()=>tono('sine',1800+Math.random()*1600,0,.02,.018,0,.12),
+    ok:()=>{tono('sine',1320,0,.08,.05,0,.35);tono('sine',1980,0,.2,.045,.07,.4)},
+    alarma:()=>{for(let i=0;i<3;i++){tono('sawtooth',330,660,.5,.035,i*.65,.5);tono('square',333,666,.5,.014,i*.65,.5)}},
+    golpe:()=>{tono('sine',110,28,1.6,.6,0,.35,.003);ruido(.5,1800,90,.22,'lowpass',.5);tono('triangle',2400,600,.4,.025,0,.6)},
+    candado:()=>tono('square',300,120,.08,.02,0,.15),
+    escaneo:()=>{tono('sine',220,1760,1.4,.04,0,.5);tono('sine',1760,220,1.4,.03,1.4,.5);ruido(2.8,300,3000,.05,'bandpass',.5)},
+    hiper:d=>{ruido(d,150,7000,.32,'bandpass',.4);tono('sawtooth',55,880,d,.05,0,.4,d*.9)},
+    subida:d=>{tono('sine',200,1600,d,.04,0,.5,d*.95);tono('sine',100,800,d,.04,0,.5,d*.95);ruido(d,400,6000,.12,'highpass',.5)},
+    braam,
+    latido(bpm){clearInterval(pulso);pulso=null;if(!bpm||!ctx)return;const latir=()=>{if(!ctx){clearInterval(pulso);return}tono('sine',62,38,.22,.5,0,.08,.004);tono('sine',58,36,.2,.34,.17,.08,.004)};latir();pulso=setInterval(latir,60000/bpm)},
+    acorde:()=>{braam(55,4.5,.16);[110,164.8,220,277.2,329.6,493.9].forEach((f,i)=>tono('triangle',f,0,4.8,.05,i*.06,.7,.45))},
+    tension(f){if(!fondo)return;const t=ctx.currentTime+1.5;fondo.oscs[0].frequency.linearRampToValueAtTime(f,t);fondo.oscs[1].frequency.linearRampToValueAtTime(f,t);fondo.oscs[2].frequency.linearRampToValueAtTime(f/2,t);fondo.fl.frequency.linearRampToValueAtTime(f*2.8,t)},
+    apagar(){clearInterval(pulso);pulso=null;if(!ctx)return;const t=ctx.currentTime;sal.gain.cancelScheduledValues(t);sal.gain.setValueAtTime(sal.gain.value,t);sal.gain.linearRampToValueAtTime(0,t+1.2);const viejo=ctx;ctx=null;fondo=null;setTimeout(()=>{try{viejo.close().catch(()=>{})}catch(e){}},1500)}
+  };
+  const nada=()=>{},mudo=Object.fromEntries(Object.keys(api).map(k=>[k,nada]));let activo=mudo;
+  const seguro=f=>(...a)=>{try{return f(...a)}catch(e){/* el audio nunca detiene la página */}};
+  return new Proxy({},{get:(_,k)=>k==='activar'?seguro(()=>{if(api.iniciar())activo=api}):seguro((...a)=>{if(activo!==mudo&&ctx&&activo[k])activo[k](...a)})});
+})();
+
+/* ---------- Puerta y película de entrada ---------- */
 (()=>{
+  const P=$('#puerta'),boot=$('#boot');
   const lineas=["> conectando con el sistema de la empresa...","> cargando 4 unidades ........ OK","> buscando vulnerabilidades ... 12 hallazgos","> listo para auditar."];
-  const boot=$('#boot');let i=0,j=0,txt='';
-  function escribir(){
-    if(i>=lineas.length){boot.innerHTML=txt+'<span class="cur"></span>';$('#entrar').classList.add('listo');return}
+  let i=0,j=0,txt='',abierto=false,saltado=false,enCine=false;
+  (function escribir(){
+    if(abierto)return;
+    if(i>=lineas.length){boot.innerHTML=txt+'<span class="cur"></span>';$('#entrar').classList.add('listo');$('#entrar-mudo').classList.add('listo');return}
     txt+=lineas[i][j++]||'';
     if(j>lineas[i].length){txt+='\n';i++;j=0;setTimeout(escribir,260)}else setTimeout(escribir,18);
-    boot.innerHTML=txt+'<span class="cur"></span>';
-  }
-  escribir();
-  const abrir=()=>{$('#puerta').classList.add('fuera');document.body.style.overflow=''};
+    boot.innerHTML=txt+'<span class="cur"></span>'})();
+  const abrir=()=>{if(abierto)return;abierto=saltado=true;son.apagar();P.classList.add('fuera');P.classList.remove('alerta');document.body.style.overflow=''};
   document.body.style.overflow='hidden';
-  if(location.hash.length>1)abrir();
-  $('#entrar').onclick=abrir;
-  addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape')abrir()},{once:true});
+  if(location.hash.length>1){abrir();return}
+  const espera=ms=>new Promise((ok,no)=>setTimeout(()=>saltado?no(0):ok(),ms));
+  // Registros de la empresa que pasan al fondo
+  const N=34,CLI=['A. Ríos','L. Pérez','M. Gil','J. Díaz','S. León','P. Mora','R. Vega'];
+  const filas=Array.from({length:N},(_,k)=>`${String(k+1).padStart(4,'0')}  FAC-${10230+k*7}  ${CLI[k%7].padEnd(9)} $ ${(azar(5,900)*1000).toLocaleString('es-CO').padStart(9)}  OK`);
+  $('#cine-datos').innerHTML='<div class="pista">'+[...filas,...filas].map(f=>`<span>${f}</span>`).join('')+'</div>';
+  const spans=$$('#cine-datos span');
+  async function pelicula(){
+    if(enCine)return;enCine=true;P.classList.add('cine');
+    const etq=$('#cine-etq'),tx=$('#cine-txt'),hud=$('#cine-hud'),fl=$('#cine-flash');
+    const escribir=async(texto,ms=48)=>{tx.innerHTML='<span></span><i class="ct"></i>';const s=tx.firstChild;let n=0;for(const ch of texto){s.textContent+=ch;if(n++%2===0&&ch!==' ')son.tecla();await espera(ms)}};
+    const flash=c=>{fl.className='cine-flash';void fl.offsetWidth;fl.className='cine-flash '+c};
+    const temblar=()=>{P.classList.remove('temblor');void P.offsetWidth;P.classList.add('temblor')};
+    try{
+      son.braam(41.2,4.2,.14);await espera(700);
+      etq.className='';etq.textContent='LUNES · 8:00 A. M.';son.ok();
+      await escribir('La Ferretería El Tornillo abre sus puertas.');await espera(1700);
+      etq.textContent='CAPÍTULO 01 · TODO PARECE NORMAL';son.ok();
+      await escribir('Los sistemas funcionan… o eso creen todos.');await espera(1900);
+      /* La alerta */
+      flash('rojo');temblar();P.classList.add('alerta');son.golpe();son.braam(46.2,3.4,.18);son.alarma();son.tension(82);son.latido(84);
+      etq.className='alerta';etq.textContent='⚠ ALERTA · RANSOMWARE';tx.className='rojo';
+      const cifrar=(async()=>{let n=0;for(const k of mezclar([...spans.keys()])){const s=spans[k];s.classList.add('cif');s.textContent=s.textContent.slice(0,20)+'🔒 ██████████ CIFRADO';if(n++%3===0)son.candado();await espera(40)}})().catch(()=>{});
+      await escribir('Los datos quedaron secuestrados.');await cifrar;await espera(700);
+      son.latido(118);temblar();son.golpe();
+      await escribir('Y la última copia buena… es de hace 8 meses.');await espera(2100);
+      /* La respuesta: el auditor */
+      flash('blanco');P.classList.remove('alerta');son.latido(0);son.golpe();son.escaneo();son.tension(55);
+      etq.className='';etq.textContent='CAPÍTULO 02 · LA RESPUESTA';tx.className='';
+      $('#cine-laser').classList.add('barrer');
+      const HAL=[6,17,27];
+      const revisar=(async()=>{for(const k of spans.keys()){const s=spans[k],h=HAL.includes(k%N);s.classList.remove('cif');s.classList.add(h?'hal':'ok');s.textContent=filas[k%N].replace(/OK$/,h?'⚠ HALLAZGO':'✓');if(k%8===0)await espera(60)}})().catch(()=>{});
+      const analizar=(async()=>{for(const l of ['> REVISANDO CONTROLES ..... <span class="ok">✓</span>','> EVIDENCIA ............... <span class="ok">✓</span>','> CRITERIO: ISO 27001 ..... <span class="ok">✓</span>','> HALLAZGOS ............... <span class="h">3 ⚠</span>','> RECOMENDACIONES ......... <span class="ok">✓</span>','> ESTADO: <span class="ok">AUDITADO</span>']){hud.innerHTML+=l+'\n';son.ok();await espera(620)}})().catch(()=>{});
+      await escribir('Alguien tenía que revisar… con evidencia.');
+      await analizar;await revisar;await espera(1500);
+      /* Título */
+      flash('blanco');$('#cine-cap').style.opacity=0;hud.style.opacity=0;son.subida(1.3);son.hiper(1.2);await espera(1300);
+      flash('blanco');const ti=$('#cine-titulo'),nom=$('#cine-nombre'),real='AUDITORÍA TI',sim='01<>/#*+=';ti.classList.add('ver');
+      for(let f=0;f<=18;f++){nom.textContent=[...real].map((c,k)=>c===' '||f>k*1.4+2?c:sim[Math.random()*sim.length|0]).join('');await espera(45)}
+      nom.textContent=real;son.golpe();son.acorde();
+      const lema=$('#cine-lema');for(const ch of 'Encuentra los problemas antes de que sean desastres.'){lema.textContent+=ch;if(ch!==' ')son.tecla();await espera(38)}
+      await espera(2600);abrir();
+    }catch(e){/* la intro se saltó */}
+  }
+  const iniciar=()=>{son.activar();pelicula()};
+  $('#entrar').onclick=iniciar;
+  $('#entrar-mudo').onclick=abrir;
+  $('#cine-saltar').onclick=abrir;
+  addEventListener('keydown',function tecla(e){if(abierto){removeEventListener('keydown',tecla);return}
+    if(e.key==='Escape')abrir();else if(e.key==='Enter'){if(enCine)abrir();else iniciar()}});
 })();
 
 /* ---------- Tema, progreso, revelado y menú activo ---------- */
@@ -2267,7 +2449,49 @@ prueba('#prueba-u4','Unidad 4',[
   $$('.puertau').forEach(a=>a.insertAdjacentHTML('beforeend','<div class="prog-u"><b><i></i></b><small>0% visto</small></div>'));
   $('#mapa .historia').insertAdjacentHTML('afterend','<a class="seguir" id="seguir" href="#"><span>▶</span><div><small></small><b></b></div></a>');
   $('#seguir').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const p=leer('aud-ultima',null);if(!p)return;pos[p.u]=[p.k,p.i];if(location.hash==='#'+p.u)rutear();else location.hash=p.u});
+  window.appMover=d=>{if(U[vista])mover(vista,d)};
+  window.appEnUnidad=()=>!!U[vista];
   rutear();
+})();
+
+/* =================== TARJETAS QUE SE DESLIZAN DE LADO (CELULAR) =================== */
+(()=>{
+  const SEL='.rejilla.g2,.rejilla.g3,.historia,.historia-intro,.como,.resumen';
+  const celular=matchMedia('(max-width:760px)');
+  const lista=$$(SEL).filter(c=>c.children.length>1&&!c.closest('.lab,.juego,.prueba,#examen,.informe,.tarjeta,.resp'));
+  const vistos=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||!celular.matches)return;const c=e.target;vistos.unobserve(c);
+    if(c.scrollLeft<5){setTimeout(()=>{c.classList.add('empujon');setTimeout(()=>c.classList.remove('empujon'),1400)},500)}}),{threshold:.6});
+  lista.forEach(c=>{
+    c.classList.add('carrusel');
+    const n=c.children.length,ind=document.createElement('div');ind.className='carr-ind';
+    ind.innerHTML=`<span class="carr-mano">👆</span><span class="carr-txt">Desliza para ver más</span><span class="carr-puntos">${'<i></i>'.repeat(n)}</span>`;
+    c.after(ind);
+    const puntos=$$('.carr-puntos i',ind);
+    const marcar=()=>{const a=c.children[0].getBoundingClientRect().width+14,k=Math.min(n-1,Math.round(c.scrollLeft/a));puntos.forEach((p,j)=>p.classList.toggle('on',j===k));if(c.scrollLeft>10)ind.classList.add('usado')};
+    c.addEventListener('scroll',marcar,{passive:true});marcar();
+    vistos.observe(c)});
+})();
+
+/* =================== GESTO PARA PASAR DE PÁGINA =================== */
+(()=>{
+  const tactil=matchMedia('(pointer:coarse)').matches;
+  const av=document.createElement('div');av.className='aviso-pasar';document.body.appendChild(av);
+  let tm;
+  $$('.app-pie').forEach(p=>p.insertAdjacentHTML('afterend','<p class="pie-gesto">👆 También puedes deslizar la página hacia la izquierda ← para avanzar</p>'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const sig=$('.sig',e.target);
+    if(e.isIntersecting&&!e.target.closest('.vista-oculta')){sig.classList.add('pulso');
+      av.innerHTML=tactil?'<span class="mano-pasar">👆</span><span>¿Terminaste? <b>Desliza hacia la izquierda</b> o toca <b>Siguiente</b> para pasar de página.</span>':'<span class="mano-pasar">👉</span><span>¿Terminaste? Pulsa <b>Siguiente</b> o la flecha <b>→</b> del teclado para pasar de página.</span>';
+      av.classList.add('ver');clearTimeout(tm);tm=setTimeout(()=>av.classList.remove('ver'),4500)}
+    else{sig.classList.remove('pulso');av.classList.remove('ver')}}),{threshold:.9});
+  $$('.app-pie').forEach(p=>io.observe(p));
+  // Deslizar con el dedo, salvo sobre algo que ya se mueve de lado (tarjetas, tablas, deslizadores)
+  const seMueveDeLado=el=>{for(;el&&el!==document.body;el=el.parentElement){if(el.matches('input,textarea,select,svg,.escala,.mapa-r'))return true;const o=getComputedStyle(el).overflowX;if((o==='auto'||o==='scroll')&&el.scrollWidth>el.clientWidth+2)return true}return false};
+  let x0=0,y0=0,t0=0,vale=false;
+  document.addEventListener('touchstart',e=>{vale=appEnUnidad()&&!!e.target.closest('.app-zona')&&!seMueveDeLado(e.target)&&e.touches.length===1;if(!vale)return;const p=e.touches[0];x0=p.clientX;y0=p.clientY;t0=Date.now()},{passive:true});
+  document.addEventListener('touchend',e=>{if(!vale)return;vale=false;const p=e.changedTouches[0],dx=p.clientX-x0,dy=p.clientY-y0;
+    if(Date.now()-t0<800&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.7){av.classList.remove('ver');appMover(dx<0?1:-1)}},{passive:true});
+  addEventListener('keydown',e=>{if(!appEnUnidad()||e.target.closest('input,textarea,select,[contenteditable]')||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==='ArrowRight'){e.preventDefault();appMover(1)}else if(e.key==='ArrowLeft'){e.preventDefault();appMover(-1)}});
 })();
 </script>
 </body>
